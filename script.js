@@ -35,7 +35,7 @@ function draw(){var a=ld('wishes'),wl=document.getElementById('wl');if(!wl||!a.l
 draw();
 // >>> Remplacez par VOTRE adresse e-mail : les réponses y seront envoyées <<<
 var MAIL='ineskaci02@gmail.com';
-var KEY='c8990208-d434-4c58-bb6c-54eaa68141ab';
+var KEY='b90a65db-9d70-4761-a6da-2077c64bc418';
 document.getElementById('rf').addEventListener('submit',function(e){e.preventDefault();
 var n=document.getElementById('rn'),t=document.getElementById('wt'),m=document.getElementById('rm'),bt=document.getElementById('rb');
 if(!n.value.trim()||!ch){m.textContent='Merci d’indiquer votre nom et votre réponse.';return}
