@@ -1751,148 +1751,238 @@ body::before{
 /* Fleurs : couche fixe sur le fond bordeaux, derrière toutes les cartes */
 .fleurs.fond{position:fixed;inset:0;z-index:0;--h:800px}
 
-/* ==========================================
-   RESPONSIVE GLOBAL - FAOUZI & KENZA
-========================================== */
 
-@media screen and (max-width: 600px) {
+/* ============================================
+   RESPONSIVE COMPLET - FAOUZI & KENZA
+   Mobile / Tablette / Laptop / Desktop
+============================================ */
 
-    * {
-        box-sizing: border-box;
-        min-width: 0;
-    }
+/* BASE */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-    html, body {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        overflow-x: hidden;
-    }
+html {
+    width: 100%;
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
 
-    img, iframe, svg {
-        max-width: 100%;
-    }
+body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+}
 
-    /* Toutes les sections */
-    .pgs {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px 0;
-        overflow-x: hidden;
-    }
+img,
+video,
+iframe {
+    max-width: 100%;
+}
 
-    /* Cartes principales */
+/* SECTIONS */
+.pgs {
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(12px, 3vw, 28px) 0;
+    overflow-x: clip;
+}
+
+/* CARTES */
+.pg {
+    width: min(92vw, 460px);
+    max-width: calc(100% - 20px);
+    margin-inline: auto;
+}
+
+/* ENVELOPPE */
+#cover {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+.env {
+    width: min(90vw, 520px);
+    max-width: 100%;
+}
+
+.env-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.letter {
+    width: min(88vw, 430px);
+    max-width: calc(100vw - 24px);
+}
+
+/* GALERIE */
+.cf {
+    width: 100%;
+    height: clamp(230px, 65vw, 420px);
+}
+
+/* PHOTOS */
+.duo-box {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+}
+
+/* CALENDRIER */
+.calbox {
+    width: 100%;
+    max-width: 100%;
+}
+
+.cal-g {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* CARTE GOOGLE MAPS */
+.mapbox {
+    width: 100%;
+    height: clamp(200px, 45vw, 380px);
+}
+
+.mapbox iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* FORMULAIRE */
+.pg form,
+.pg .card {
+    width: 100%;
+    max-width: 100%;
+}
+
+.pg input,
+.pg textarea {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+}
+
+.pg .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pg .choice button {
+    flex: 1 1 130px;
+    min-height: 44px;
+}
+
+/* BOUTONS */
+.pg .btn {
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* ============================================
+   PETITS TELEPHONES : 320px - 374px
+============================================ */
+
+@media (max-width: 374px) {
+
     .pg {
-        --w: min(94vw, 460px);
-        width: var(--w);
-        max-width: calc(100vw - 16px);
-        margin-left: auto;
-        margin-right: auto;
+        width: 94vw;
     }
 
-    /* Espacement intérieur */
     .pg.carte,
-    .pg.carte.flip,
+    .pg.carte.flip {
+        padding: 20px 16px 24px;
+    }
+
+    .pg h2,
+    .pg.carte h2 {
+        font-size: 24px;
+    }
+
+    .pg .cap {
+        font-size: 9px;
+        letter-spacing: .12em;
+    }
+
+    .pg .cd b {
+        font-size: 19px;
+    }
+
+    .pg .cd small {
+        font-size: 8px;
+    }
+
+    .letter .lt-n {
+        font-size: 27px;
+    }
+
+    .pg .date b {
+        font-size: 36px;
+    }
+}
+
+/* ============================================
+   TELEPHONES : 375px - 767px
+============================================ */
+
+@media (min-width: 375px) and (max-width: 767px) {
+
+    .pg {
+        width: min(92vw, 460px);
+    }
+
+    .pg.carte,
+    .pg.carte.flip {
+        padding: clamp(22px, 6vw, 34px)
+                 clamp(17px, 5vw, 28px);
+    }
+
     .pg.carte.solo,
     .pg.carte.solo.flip {
-        padding: 28px clamp(14px, 5vw, 24px);
-        aspect-ratio: auto;
+        padding: 30px 20px;
     }
 
-    .pg.libre,
-    .pg.libre.flip {
-        padding: 18px 12px;
-    }
-
-    /* Titres */
     .pg h1 {
         font-size: clamp(30px, 9vw, 42px);
     }
 
-    .pg h2 {
-        font-size: clamp(24px, 7vw, 32px);
-    }
-
-    .pg .cap {
-        font-size: 10px;
-        letter-spacing: .12em;
-        line-height: 1.5;
-    }
-
-    .pg .date {
-        gap: 10px;
+    .pg h2,
+    .pg.carte h2 {
+        font-size: clamp(25px, 7vw, 32px);
     }
 
     .pg .date b {
-        font-size: clamp(38px, 12vw, 54px);
+        font-size: clamp(38px, 12vw, 50px);
     }
 
-    .pg .date span {
-        font-size: 11px;
-        letter-spacing: .12em;
-    }
-
-    /* Photos */
-    .pg .duo-box {
-        width: 100%;
-        max-width: 360px;
-        margin: 12px auto;
-    }
-
-    /* Galerie */
-    .pg .cf {
-        width: 100%;
-        height: clamp(230px, 85vw, 340px);
-    }
-
-    /* Compte à rebours */
     .pg .cd {
-        width: 100%;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 5px;
     }
 
     .pg .cd b {
-        font-size: clamp(18px, 6vw, 27px);
+        font-size: clamp(19px, 6vw, 27px);
     }
 
-    .pg .cd small {
-        font-size: 9px;
-        letter-spacing: .05em;
-    }
-
-    /* Calendrier */
-    .pg .calbox {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    /* Carte Google Maps */
     .pg .mapbox {
-        width: 100%;
         height: 240px;
     }
 
-    .pg .mapbox iframe {
-        width: 100%;
-    }
-
-    .pg .mapbtns {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .pg .mapbtns .btn {
-        flex: 1 1 130px;
-        padding: 11px 8px;
-        font-size: 11px;
-    }
-
-    /* Programme */
-    .pg .prog {
-        width: 100%;
+    .pg .cf {
+        height: clamp(250px, 78vw, 360px);
     }
 
     .pg .pr time,
@@ -1900,59 +1990,107 @@ body::before{
         font-size: 15px;
     }
 
-    /* Formulaire RSVP */
-    .pg form {
-        width: 100%;
-    }
-
-    .pg .choice {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
     .pg .choice button {
-        flex: 1 1 130px;
-        font-size: 13px;
-        padding: 11px 7px;
-    }
-
-    .pg input,
-    .pg textarea {
-        width: 100%;
-        font-size: 16px;
+        font-size: 12px;
     }
 
     .pg .btn {
-        max-width: 100%;
-        white-space: normal;
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+}
+
+/* ============================================
+   TABLETTES : 768px - 1199px
+============================================ */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+    .pg,
+    .pg.carte,
+    .pg.libre {
+        --w: min(84vw, 570px);
     }
 
-    /* Enveloppe */
-    #cover {
-        width: 100%;
-        min-height: 100svh;
-        padding: 14px;
+    .pg.carte,
+    .pg.carte.flip {
+        padding: 40px 38px;
     }
 
     .env {
-        width: min(92vw, 500px);
+        width: min(72vw, 520px);
     }
 
     .letter {
-        width: min(86vw, 430px);
-        max-height: 70svh;
+        width: min(65vw, 430px);
     }
 
-    .cv-n {
-        font-size: clamp(32px, 10vw, 46px);
+    .pg .cf {
+        height: 440px;
     }
 
-    /* Musique */
-    .mus {
-        width: 44px;
-        height: 44px;
-        right: 12px;
-        bottom: 12px;
+    .pg .mapbox {
+        height: 340px;
+    }
+}
+
+/* ============================================
+   ORDINATEURS : 1200px ET PLUS
+============================================ */
+
+@media (min-width: 1200px) {
+
+    .pg,
+    .pg.carte,
+    .pg.libre {
+        --w: min(76vw, 640px);
+    }
+
+    .env {
+        width: min(55vw, 520px);
+    }
+
+    .letter {
+        width: min(42vw, 430px);
+    }
+
+    .pg .cf {
+        height: 500px;
+    }
+
+    .pg .mapbox {
+        height: 400px;
+    }
+}
+
+/* ============================================
+   ECRANS BAS : conserver l'ouverture visible
+============================================ */
+
+@media (max-height: 600px) and (orientation: landscape) {
+
+    #cover {
+        min-height: 100svh;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .env {
+        width: min(52vw, 360px);
+    }
+
+    .hint {
+        font-size: 10px;
+    }
+
+    .letter {
+        width: min(55vw, 400px);
+    }
+}
+
+/* ACCESSIBILITE */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
