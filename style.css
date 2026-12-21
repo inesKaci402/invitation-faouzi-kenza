@@ -1751,346 +1751,87 @@ body::before{
 /* Fleurs : couche fixe sur le fond bordeaux, derrière toutes les cartes */
 .fleurs.fond{position:fixed;inset:0;z-index:0;--h:800px}
 
-
-/* ============================================
-   RESPONSIVE COMPLET - FAOUZI & KENZA
-   Mobile / Tablette / Laptop / Desktop
-============================================ */
-
-/* BASE */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    min-width: 320px;
-    scroll-behavior: smooth;
-}
-
-body {
-    width: 100%;
-    min-width: 320px;
-    margin: 0;
-    overflow-x: hidden;
-}
-
-img,
-video,
-iframe {
-    max-width: 100%;
-}
-
-/* SECTIONS */
-.pgs {
-    width: 100%;
-    max-width: 100%;
-    padding: clamp(12px, 3vw, 28px) 0;
-    overflow-x: clip;
-}
-
-/* CARTES */
-.pg {
-    width: min(92vw, 460px);
-    max-width: calc(100% - 20px);
-    margin-inline: auto;
-}
-
-/* ENVELOPPE */
-#cover {
-    width: 100%;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 20px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-}
-
-.env {
-    width: min(90vw, 520px);
-    max-width: 100%;
-}
-
-.env-img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.letter {
-    width: min(88vw, 430px);
-    max-width: calc(100vw - 24px);
-}
-
-/* GALERIE */
-.cf {
-    width: 100%;
-    height: clamp(230px, 65vw, 420px);
-}
-
-/* PHOTOS */
-.duo-box {
-    width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
-}
-
-/* CALENDRIER */
-.calbox {
-    width: 100%;
-    max-width: 100%;
-}
-
-.cal-g {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-}
-
-/* CARTE GOOGLE MAPS */
-.mapbox {
-    width: 100%;
-    height: clamp(200px, 45vw, 380px);
-}
-
-.mapbox iframe {
-    width: 100%;
-    height: 100%;
-}
-
-/* FORMULAIRE */
-.pg form,
-.pg .card {
-    width: 100%;
-    max-width: 100%;
-}
-
-.pg input,
-.pg textarea {
-    width: 100%;
-    max-width: 100%;
-    font-size: 16px;
-}
-
-.pg .choice {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.pg .choice button {
-    flex: 1 1 130px;
-    min-height: 44px;
-}
-
-/* BOUTONS */
-.pg .btn {
-    max-width: 100%;
-    white-space: normal;
-}
-
-/* ============================================
-   PETITS TELEPHONES : 320px - 374px
-============================================ */
-
-@media (max-width: 374px) {
-
-    .pg {
-        width: 94vw;
-    }
-
-    .pg.carte,
-    .pg.carte.flip {
-        padding: 20px 16px 24px;
-    }
-
-    .pg h2,
-    .pg.carte h2 {
-        font-size: 24px;
-    }
-
-    .pg .cap {
-        font-size: 9px;
-        letter-spacing: .12em;
-    }
-
-    .pg .cd b {
-        font-size: 19px;
-    }
-
-    .pg .cd small {
-        font-size: 8px;
-    }
-
-    .letter .lt-n {
-        font-size: 27px;
-    }
-
-    .pg .date b {
-        font-size: 36px;
-    }
-}
-
-/* ============================================
-   TELEPHONES : 375px - 767px
-============================================ */
-
-@media (min-width: 375px) and (max-width: 767px) {
-
-    .pg {
-        width: min(92vw, 460px);
-    }
-
-    .pg.carte,
-    .pg.carte.flip {
-        padding: clamp(22px, 6vw, 34px)
-                 clamp(17px, 5vw, 28px);
-    }
-
-    .pg.carte.solo,
-    .pg.carte.solo.flip {
-        padding: 30px 20px;
-    }
-
-    .pg h1 {
-        font-size: clamp(30px, 9vw, 42px);
-    }
-
-    .pg h2,
-    .pg.carte h2 {
-        font-size: clamp(25px, 7vw, 32px);
-    }
-
-    .pg .date b {
-        font-size: clamp(38px, 12vw, 50px);
-    }
-
-    .pg .cd {
-        gap: 5px;
-    }
-
-    .pg .cd b {
-        font-size: clamp(19px, 6vw, 27px);
-    }
-
-    .pg .mapbox {
-        height: 240px;
-    }
-
-    .pg .cf {
-        height: clamp(250px, 78vw, 360px);
-    }
-
-    .pg .pr time,
-    .pg .pl {
-        font-size: 15px;
-    }
-
-    .pg .choice button {
-        font-size: 12px;
-    }
-
-    .pg .btn {
-        font-size: 11px;
-        padding: 10px 12px;
-    }
-}
-
-/* ============================================
-   TABLETTES : 768px - 1199px
-============================================ */
-
-@media (min-width: 768px) and (max-width: 1199px) {
-
-    .pg,
-    .pg.carte,
-    .pg.libre {
-        --w: min(84vw, 570px);
-    }
-
-    .pg.carte,
-    .pg.carte.flip {
-        padding: 40px 38px;
-    }
-
-    .env {
-        width: min(72vw, 520px);
-    }
-
-    .letter {
-        width: min(65vw, 430px);
-    }
-
-    .pg .cf {
-        height: 440px;
-    }
-
-    .pg .mapbox {
-        height: 340px;
-    }
-}
-
-/* ============================================
-   ORDINATEURS : 1200px ET PLUS
-============================================ */
-
-@media (min-width: 1200px) {
-
-    .pg,
-    .pg.carte,
-    .pg.libre {
-        --w: min(76vw, 640px);
-    }
-
-    .env {
-        width: min(55vw, 520px);
-    }
-
-    .letter {
-        width: min(42vw, 430px);
-    }
-
-    .pg .cf {
-        height: 500px;
-    }
-
-    .pg .mapbox {
-        height: 400px;
-    }
-}
-
-/* ============================================
-   ECRANS BAS : conserver l'ouverture visible
-============================================ */
-
-@media (max-height: 600px) and (orientation: landscape) {
-
-    #cover {
-        min-height: 100svh;
-        padding: 10px;
-        gap: 8px;
-    }
-
-    .env {
-        width: min(52vw, 360px);
-    }
-
-    .hint {
-        font-size: 10px;
-    }
-
-    .letter {
-        width: min(55vw, 400px);
-    }
-}
-
-/* ACCESSIBILITE */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
+/* ==========================================================
+   08 — AFFICHAGE « kenza5 » en version velours bordeaux
+   Sections à plat (sans cadres), duo de photos incliné,
+   cartes ivoire pour le dress code et la confirmation.
+   ========================================================== */
+section{--ink:#f6e7d9;--soft:#d7b9ad;--gold:#d9b27a;color:#f6e7d9}
+section h2{color:#f6e7d9;font-size:38px}
+section h2::after{background:#d9b27a}
+.fleurs.fond{z-index:0}
+section,footer{position:relative;z-index:1}
+
+/* Duo incliné */
+.duo-box .fr{border:5px solid #d9b27a;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.duo-box .fr .ph{font-size:96px}
+.lab small{color:#d9b27a;font-size:17px}
+.lab b{color:#f6e7d9;font-size:30px}
+
+/* Hero */
+.hero h1{color:#f6e7d9;font-size:64px}
+.hero .mar{font-size:34px;color:#d9b27a}
+.hero .amp{color:#d9b27a!important;font-size:40px}
+.hero .orn{color:#d9b27a}
+.hero .cap{color:#d7b9ad}
+.hero .date b{color:#f6e7d9;font-size:72px}
+.hero .date span{border-block:1px solid #d9b27a;color:#f3e3d6}
+.hero{background:radial-gradient(circle at 50% 0,rgba(179,32,44,.28),transparent 62%)}
+
+/* Galerie */
+.cf-s{border:2px solid #d9b27a;border-radius:10px}
+.cf-b{background:rgba(54,10,14,.8);color:#f6e7d9;border:1px solid #d9b27a}
+.cf-n{color:#d7b9ad}
+
+/* Compte à rebours */
+.cd div{background:rgba(54,10,14,.55);border:1px solid rgba(217,178,122,.55);border-radius:10px}
+.cd b{color:#f6e7d9}
+.cd small{color:#d7b9ad}
+
+/* Calendrier */
+.calbox{max-width:420px;margin:0 auto;background:rgba(54,10,14,.55);border:1px solid rgba(217,178,122,.6);border-radius:14px}
+.calbox .cal-t{color:#f6e7d9;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(217,178,122,.4)}
+.calbox .cal-h{color:#d9b27a;border-bottom:1px solid #d9b27a}
+.calbox .cal-g{color:#f6e7d9}
+.calbox .cal-g span:nth-child(7n+4):not(.on){color:#f6e7d9}
+.calbox .cal-g span:nth-child(7n+5):not(.on),.calbox .cal-g span:nth-child(7n+6):not(.on){color:#d9b27a}
+.calbox .cal-g span.on{color:#fff;font-weight:700}
+.calbox .cal-g .on::before{background:#b3202c;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:36px}
+.cal-add{display:inline-block;margin-top:16px;color:#f6e7d9;border-bottom:1px solid #d9b27a}
+
+/* Lieu */
+.vn{color:#f6e7d9;font-size:28px;margin:4px 0 0}
+.vs{color:#d9b27a;font-size:20px;margin:0 0 14px}
+.mapbox{border:1px solid rgba(217,178,122,.6);border-radius:14px;overflow:hidden;background:#eadcc4}
+.mapfb{color:#7d5a55}
+.mapbtns .btn{color:#f6e7d9;border-color:#d9b27a}
+.mapbtns .btn.fill,.btn.fill{background:#8c1c26;border-color:#d9b27a;color:#fff}
+
+/* Cartes ivoire : dress code + confirmation */
+.card{--ink:#4a1218;--soft:#7d5a55;--gold:#9a6a2a;color:#4a1218;
+  background:linear-gradient(180deg,#fcf5e6,#f2e4c8);border:2px solid #9a6a2a;border-radius:18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(217,178,122,.55);backdrop-filter:none}
+.card h2{color:#6e0f19}
+.card h2::after{background:#9a6a2a}
+.card p{color:#4a1218}
+.card .dot{width:28px;height:28px;border:2px solid #fffaf0;box-shadow:0 0 0 1px rgba(74,18,24,.3),0 3px 6px rgba(0,0,0,.2);margin:0 4px}
+.card input,.card textarea{background:#fffaf0;color:#4a1218;border:1px solid #cdb08d;border-bottom:2px solid #8c1c26;border-radius:6px}
+.card input::placeholder,.card textarea::placeholder{color:#8c6a65}
+.card .choice button:not(.sel){background:#fffaf0;color:#4a1218;border:1px solid #cdb08d;border-radius:8px}
+.card .choice button.sel{background:#8c1c26;border-color:#8c1c26;color:#fff}
+.card .btn.fill{background:#8c1c26;color:#fff;border-color:#8c1c26}
+.card .msg{color:#8c1c26}
+#rsvp .card{max-width:480px;margin:0 auto}
+section>.card{max-width:480px;margin:0 auto}
+
+/* Programme */
+.prog{max-width:400px;margin:10px auto 0}
+.prog .pl{color:#f6e7d9;font-size:20px}
+.prog .pr time{color:#d9b27a;font-size:20px}
+.prog .pi{color:#d9b27a;opacity:1}
+.prog .ln::before{background:rgba(217,178,122,.5)}
+.prog .ln::after{background:#b3202c;box-shadow:0 0 0 3px #360A0E}
+
+/* Pied de page */
+footer{padding:36px 24px 48px;color:#d7b9ad;font-style:italic;font-size:18px}
+footer::before{content:"\2766";display:block;color:#d9b27a;font-size:22px;margin-bottom:8px}
