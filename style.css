@@ -1750,3 +1750,209 @@ body::before{
 
 /* Fleurs : couche fixe sur le fond bordeaux, derrière toutes les cartes */
 .fleurs.fond{position:fixed;inset:0;z-index:0;--h:800px}
+
+/* ==========================================
+   RESPONSIVE GLOBAL - FAOUZI & KENZA
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    * {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    img, iframe, svg {
+        max-width: 100%;
+    }
+
+    /* Toutes les sections */
+    .pgs {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 0;
+        overflow-x: hidden;
+    }
+
+    /* Cartes principales */
+    .pg {
+        --w: min(94vw, 460px);
+        width: var(--w);
+        max-width: calc(100vw - 16px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Espacement intérieur */
+    .pg.carte,
+    .pg.carte.flip,
+    .pg.carte.solo,
+    .pg.carte.solo.flip {
+        padding: 28px clamp(14px, 5vw, 24px);
+        aspect-ratio: auto;
+    }
+
+    .pg.libre,
+    .pg.libre.flip {
+        padding: 18px 12px;
+    }
+
+    /* Titres */
+    .pg h1 {
+        font-size: clamp(30px, 9vw, 42px);
+    }
+
+    .pg h2 {
+        font-size: clamp(24px, 7vw, 32px);
+    }
+
+    .pg .cap {
+        font-size: 10px;
+        letter-spacing: .12em;
+        line-height: 1.5;
+    }
+
+    .pg .date {
+        gap: 10px;
+    }
+
+    .pg .date b {
+        font-size: clamp(38px, 12vw, 54px);
+    }
+
+    .pg .date span {
+        font-size: 11px;
+        letter-spacing: .12em;
+    }
+
+    /* Photos */
+    .pg .duo-box {
+        width: 100%;
+        max-width: 360px;
+        margin: 12px auto;
+    }
+
+    /* Galerie */
+    .pg .cf {
+        width: 100%;
+        height: clamp(230px, 85vw, 340px);
+    }
+
+    /* Compte à rebours */
+    .pg .cd {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .pg .cd b {
+        font-size: clamp(18px, 6vw, 27px);
+    }
+
+    .pg .cd small {
+        font-size: 9px;
+        letter-spacing: .05em;
+    }
+
+    /* Calendrier */
+    .pg .calbox {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Carte Google Maps */
+    .pg .mapbox {
+        width: 100%;
+        height: 240px;
+    }
+
+    .pg .mapbox iframe {
+        width: 100%;
+    }
+
+    .pg .mapbtns {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .pg .mapbtns .btn {
+        flex: 1 1 130px;
+        padding: 11px 8px;
+        font-size: 11px;
+    }
+
+    /* Programme */
+    .pg .prog {
+        width: 100%;
+    }
+
+    .pg .pr time,
+    .pg .pl {
+        font-size: 15px;
+    }
+
+    /* Formulaire RSVP */
+    .pg form {
+        width: 100%;
+    }
+
+    .pg .choice {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pg .choice button {
+        flex: 1 1 130px;
+        font-size: 13px;
+        padding: 11px 7px;
+    }
+
+    .pg input,
+    .pg textarea {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .pg .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    /* Enveloppe */
+    #cover {
+        width: 100%;
+        min-height: 100svh;
+        padding: 14px;
+    }
+
+    .env {
+        width: min(92vw, 500px);
+    }
+
+    .letter {
+        width: min(86vw, 430px);
+        max-height: 70svh;
+    }
+
+    .cv-n {
+        font-size: clamp(32px, 10vw, 46px);
+    }
+
+    /* Musique */
+    .mus {
+        width: 44px;
+        height: 44px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
