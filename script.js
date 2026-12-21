@@ -26,7 +26,7 @@ function esc(t){var d=document.createElement('div');d.textContent=t;return d.inn
 function draw(){var a=ld('wishes'),wl=document.getElementById('wl');if(!wl||!a.length)return;wl.innerHTML=a.map(function(w){return '<div class="wish"><b>'+esc(w.n)+'</b><br>'+esc(w.t)+'</div>'}).join('')}
 draw();
 // >>> Remplacez par VOTRE adresse e-mail : les réponses y seront envoyées <<<
-var MAIL='ineskaci02@gmail.com';
+var MAIL='menasriakenza73@gmail.com';
 var KEY='c8990208-d434-4c58-bb6c-54eaa68141ab';
 document.getElementById('rf').addEventListener('submit',function(e){e.preventDefault();
 var n=document.getElementById('rn'),t=document.getElementById('wt'),m=document.getElementById('rm'),bt=document.getElementById('rb');
